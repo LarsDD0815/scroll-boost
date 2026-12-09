@@ -271,6 +271,10 @@ struct SettingsView: View {
             }
 
             HStack {
+                Image(nsImage: NSApp.applicationIconImage)
+                    .resizable()
+                    .frame(width: 32, height: 32)
+                    .accessibilityHidden(true)
                 Spacer()
                 Button("Beenden") { NSApp.terminate(nil) }
             }

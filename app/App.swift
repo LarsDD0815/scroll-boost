@@ -12,7 +12,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         let model = Model.shared
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        statusItem.button?.image = NSImage(systemSymbolName: "arrow.up.and.down.circle", accessibilityDescription: "Scroll Boost")
+        statusItem.button?.image = menuBarImage()
         statusItem.button?.target = self
         statusItem.button?.action = #selector(togglePopover)
         statusItem.isVisible = !model.hideIcon
@@ -27,6 +27,28 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             if hide && fromPopover { self.showWindow() }
         }
         model.start()
+    }
+
+    // Das App-Symbol in klein und einfarbig. Als Vorlage passt es sich hell/dunkel an.
+    private func menuBarImage() -> NSImage {
+        let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
+            NSColor.black.set()
+            for (x, tip) in [(3.0, 3.5), (10.0, 1.5)] as [(CGFloat, CGFloat)] {
+                let finger = NSBezierPath()
+                finger.move(to: NSPoint(x: x, y: tip + 7.5))
+                finger.line(to: NSPoint(x: x, y: tip + 2.5))
+                finger.appendArc(withCenter: NSPoint(x: x + 2.5, y: tip + 2.5), radius: 2.5, startAngle: 180, endAngle: 360)
+                finger.line(to: NSPoint(x: x + 5, y: tip + 7.5))
+                finger.close()
+                finger.fill()
+                NSRect(x: x, y: tip + 8.5, width: 5, height: 2).fill()
+                NSRect(x: x, y: tip + 11.5, width: 5, height: 1).fill()
+            }
+            return true
+        }
+        image.isTemplate = true
+        image.accessibilityDescription = "Scroll Boost"
+        return image
     }
 
     // Erneutes Öffnen der laufenden App zeigt die Einstellungen.

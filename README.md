@@ -1,3 +1,5 @@
+<img src="app/icon.png" width="128" alt="Scroll-Boost-Symbol">
+
 # Scroll Boost
 
 Kleine macOS-Menüleisten-App, die das Scrollen mit Trackpad und Magic Mouse beschleunigt:

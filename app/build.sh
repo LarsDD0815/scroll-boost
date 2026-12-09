@@ -3,7 +3,8 @@
 set -e
 cd "$(dirname "$0")"
 APP="build/Scroll Boost.app"
-mkdir -p "$APP/Contents/MacOS"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+cp AppIcon.icns "$APP/Contents/Resources/"
 cp Info.plist "$APP/Contents/Info.plist"
 swiftc -O -swift-version 5 -parse-as-library -target "$(uname -m)-apple-macos13.0" Core.swift App.swift -o "$APP/Contents/MacOS/ScrollBoost"
 # Immer mit demselben Zertifikat signieren, sonst verliert macOS bei jeder
