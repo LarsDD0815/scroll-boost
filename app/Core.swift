@@ -270,11 +270,17 @@ struct SettingsView: View {
                 Text(error).font(.caption).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true)
             }
 
-            HStack {
+            HStack(spacing: 8) {
                 Image(nsImage: NSApp.applicationIconImage)
                     .resizable()
                     .frame(width: 32, height: 32)
                     .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Scroll Boost \(version)").font(.caption.weight(.semibold))
+                    Link("GitHub ↗", destination: URL(string: "https://github.com/LarsDD0815/scroll-boost")!)
+                        .font(.caption)
+                        .help("Quellcode auf GitHub öffnen")
+                }
                 Spacer()
                 Button("Beenden") { NSApp.terminate(nil) }
             }
@@ -348,6 +354,10 @@ struct SettingsView: View {
     private func remove(_ id: String) {
         model.rules.removeAll { $0.id == id }
         if selection == id { selection = nil }
+    }
+
+    private var version: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
     }
 
     // macOS 27 hat „Bedienungshilfen“ in den Datenschutz-Einstellungen umbenannt.
