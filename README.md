@@ -23,8 +23,9 @@
 ## The problem
 
 Scrolling long lists, big photo libraries (Photos), timelines or huge documents with the Mac trackpad
-means swiping again and again. macOS only lets you change *tracking* speed, not how fast
-**scrolling** is. Scroll Boost multiplies the scroll distance, so one swipe goes as far as you like.
+means swiping again and again. macOS has a scrolling speed slider (*System Settings → Accessibility →
+Pointer Control → Trackpad Options*), but it applies to all apps alike and stops at a fixed maximum.
+Scroll Boost multiplies the scroll distance on top of it, with a different speed per app if you like.
 
 ## Features
 
@@ -74,7 +75,10 @@ the scroll distance is multiplied by the factor for the frontmost app. See [docs
 
 **How do I uninstall it?** Quit the app, delete it from *Applications* and remove it from the Accessibility list.
 
-**How is this different from changing "Tracking speed" in System Settings?** Tracking speed moves the pointer. Scroll Boost changes how far content scrolls.
+**Can't macOS do this itself?** Partly. *System Settings → Accessibility → Pointer Control → Trackpad Options*
+(*Mouse Options* for a mouse) sets a base scrolling speed for all apps. If that is fast enough for you, you
+don't need Scroll Boost. It adds speeds per app and can go beyond the system maximum.
+("Tracking speed" is a different setting: it controls the pointer, not scrolling.)
 
 ## Build from source
 
