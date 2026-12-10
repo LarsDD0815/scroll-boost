@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Lars Scherr
+
 import SwiftUI
 
 /// Explains why Scroll Boost is not working yet and leads to the right setting.

@@ -12,5 +12,9 @@ Stored on your Mac only
 Your speed settings, the list of apps with their own speed, and your switches.
 
 Links
-Clicking a link in the app (such as "Buy me a coffee") opens your browser,
-where the privacy rules of that provider apply.
+Clicking a link in the app (such as "Source code") opens your browser,
+where the privacy rules of that website apply.
+
+Open source
+The source code is public (Apache License 2.0), so you can verify all of this:
+https://github.com/LarsDD0815/scroll-boost

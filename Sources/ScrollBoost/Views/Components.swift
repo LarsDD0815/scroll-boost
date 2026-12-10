@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Lars Scherr
+
 import ScrollBoostCore
 import SwiftUI
 
@@ -76,28 +79,6 @@ struct SwitchRow: View {
         }
         .padding(.horizontal, 12)
         .frame(height: 34)
-    }
-}
-
-/// Donation button. Dimmed until a donation link is configured.
-struct CoffeeButton: View {
-    let url: URL?
-
-    var body: some View {
-        Button {
-            if let url { NSWorkspace.shared.open(url) }
-        } label: {
-            Label("Buy me a coffee", systemImage: "cup.and.saucer.fill")
-                .font(.body.weight(.semibold))
-                .foregroundStyle(.black)
-                .frame(maxWidth: .infinity)
-                .padding(.vertical, 7)
-                .background(Color(red: 1, green: 0.87, blue: 0), in: RoundedRectangle(cornerRadius: 8))
-        }
-        .buttonStyle(.plain)
-        .disabled(url == nil)
-        .opacity(url == nil ? 0.6 : 1)
-        .help(url == nil ? "The donation link is not set up yet" : "Scroll Boost is free. Thanks for your support!")
     }
 }
 

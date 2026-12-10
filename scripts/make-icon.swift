@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Lars Scherr
+
 // Generates the app icon: two offset fingers whose motion fades into stripes.
 // Usage: swift make-icon.swift output.png
 import AppKit

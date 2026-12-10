@@ -1,0 +1,16 @@
+# Categories for the automatically generated release notes (based on PR labels).
+changelog:
+  exclude:
+    labels: [skip-changelog]
+    authors: [dependabot]
+  categories:
+    - title: "✨ New"
+      labels: [feature, enhancement]
+    - title: "🐛 Fixes"
+      labels: [bug, fix]
+    - title: "📚 Documentation"
+      labels: [documentation]
+    - title: "🧰 Maintenance"
+      labels: [chore, ci, dependencies]
+    - title: "Other changes"
+      labels: ["*"]

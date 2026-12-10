@@ -5,4 +5,6 @@
 - Faster scrolling for trackpad and Magic Mouse
 - One speed for all apps and individual speeds per app
 - Menu bar icon (can be hidden), launch at login
-- "Buy me a coffee" button, About window with privacy and license
+- About window with privacy and license
+- Open source under the Apache License 2.0
+- Automatic GitHub releases (ZIP and DMG) built by GitHub Actions

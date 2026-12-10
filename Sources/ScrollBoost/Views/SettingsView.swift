@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Lars Scherr
+
 import ScrollBoostCore
 import SwiftUI
 
@@ -41,8 +44,6 @@ struct SettingsView: View {
             if let error = model.loginError {
                 Text(error).font(.caption).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true)
             }
-
-            CoffeeButton(url: model.links.donate)
 
             Divider()
 

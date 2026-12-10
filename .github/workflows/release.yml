@@ -1,0 +1,93 @@
+name: Release
+
+# Runs when a version tag (v*) is pushed, or when a change to main bumps the
+# version in Resources/Info.plist. In the second case the tag is created by the
+# release itself. You can also start it by hand from the Actions tab.
+on:
+  push:
+    tags: ["v*"]
+    branches: [main]
+    paths: ["Resources/Info.plist"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Determine version
+        id: version
+        run: |
+          VERSION=$(plutil -extract CFBundleShortVersionString raw Resources/Info.plist)
+          TAG="v$VERSION"
+          if [ "${GITHUB_REF_TYPE}" = "tag" ] && [ "${GITHUB_REF_NAME}" != "$TAG" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match Info.plist version $VERSION"; exit 1
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists, nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Test
+        if: steps.version.outputs.skip == 'false'
+        run: swift test
+
+      - name: Build (universal, ad-hoc signed)
+        if: steps.version.outputs.skip == 'false'
+        run: SIGN_IDENTITY="-" scripts/build.sh
+
+      - name: Package ZIP and DMG
+        if: steps.version.outputs.skip == 'false'
+        run: |
+          V=${{ steps.version.outputs.version }}
+          mkdir -p dist dmg-root
+          ditto -c -k --keepParent "build/Scroll Boost.app" "dist/ScrollBoost-$V.zip"
+          cp -R "build/Scroll Boost.app" dmg-root/
+          ln -s /Applications dmg-root/Applications
+          hdiutil create -volname "Scroll Boost" -srcfolder dmg-root -ov -format UDZO "dist/ScrollBoost-$V.dmg"
+          (cd dist && shasum -a 256 ScrollBoost-* > SHA256SUMS.txt)
+
+      - name: Write release notes header
+        if: steps.version.outputs.skip == 'false'
+        run: |
+          cat > header.md <<'MD'
+          ## Install
+
+          Download the **DMG** (or ZIP), drag *Scroll Boost* to *Applications* and start it.
+
+          This build is signed ad-hoc and not notarized by Apple (no paid developer account).
+          On first launch macOS may say it cannot verify the app: right-click the app,
+          choose **Open**, then **Open** again (or allow it in *System Settings → Privacy & Security*).
+          You can verify the download against `SHA256SUMS.txt`, and the full source is in this repository.
+
+          ---
+          MD
+
+      - name: Create GitHub release
+        if: steps.version.outputs.skip == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG=${{ steps.version.outputs.tag }}
+          gh api -X POST "repos/$GITHUB_REPOSITORY/releases/generate-notes" \
+            -f tag_name="$TAG" -f target_commitish="$GITHUB_SHA" --jq .body > generated.md
+          cat header.md generated.md > notes.md
+          gh release create "$TAG" dist/* \
+            --target "$GITHUB_SHA" --title "Scroll Boost $TAG" --notes-file notes.md

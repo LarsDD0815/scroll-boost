@@ -1,6 +1,7 @@
 #!/bin/sh
 # Builds "build/Scroll Boost.app" (Apple Silicon and Intel).
-#   SIGN_IDENTITY  signing certificate (default: first "Apple Development")
+#   SIGN_IDENTITY  signing certificate (default: first "Apple Development");
+#                  "-" signs ad-hoc (no certificate needed, used by GitHub Actions)
 #   SIGN_FLAGS     additional codesign options (used by release.sh)
 set -eu
 cd "$(dirname "$0")/.."
@@ -17,11 +18,13 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/ScrollBoost" "$APP/Contents/MacOS/"
 cp Resources/Info.plist "$APP/Contents/"
-cp Resources/AppIcon.icns Resources/License.txt Resources/Privacy.txt "$APP/Contents/Resources/"
+cp Resources/AppIcon.icns Resources/Privacy.txt "$APP/Contents/Resources/"
+cp LICENSE "$APP/Contents/Resources/License.txt"
+cp NOTICE "$APP/Contents/Resources/NOTICE.txt"
 
 # Always sign with the same certificate, otherwise macOS drops the granted
 # permission with every new version.
-IDENTITY=${SIGN_IDENTITY:-$(security find-identity -v -p codesigning | awk '/Apple Development/ {print $2; exit}')}
+IDENTITY=${SIGN_IDENTITY-$(security find-identity -v -p codesigning | awk '/Apple Development/ {print $2; exit}')}
 if [ -z "$IDENTITY" ]; then
     echo "No Apple Development certificate found (create one in Xcode under Settings → Accounts)." >&2
     exit 1
