@@ -25,3 +25,8 @@ trackpad, asks `Settings.factor(for:)` for the factor of the frontmost app and l
 
 UI, permission handling and tapping real events. Check them by hand before every release
 (list in [RELEASING.md](RELEASING.md)).
+
+## Continuous integration (not enabled yet)
+
+`docs/ci.yml` runs tests and a release build on GitHub. To enable it, move it to
+`.github/workflows/ci.yml`. Pushing that file requires a GitHub token with the `workflow` scope.
