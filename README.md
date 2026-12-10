@@ -1,25 +1,33 @@
-<img src="app/icon.png" width="128" alt="Scroll-Boost-Symbol">
+<img src="Resources/icon.png" width="128" alt="Scroll-Boost-Symbol">
 
 # Scroll Boost
 
-Kleine macOS-Menüleisten-App, die das Scrollen mit Trackpad und Magic Mouse beschleunigt:
-ein Faktor für alle Apps, dazu Ausnahmen pro App.
+macOS-Menüleisten-App, die das Scrollen mit Trackpad und Magic Mouse beschleunigt:
+ein Faktor für alle Apps, dazu Ausnahmen pro App. Kostenlos, Quellcode nicht öffentlich.
 
-## Bauen
+Läuft ab macOS 13.
 
-Benötigt Xcode und ein Apple-Development-Zertifikat (damit die erteilte Berechtigung
-auch bei neuen Versionen erhalten bleibt).
+## Benutzen
+
+1. App starten. Beim ersten Mal öffnet sich das Einstellungsfenster.
+2. Den Zugriff „Bedienungshilfen“ erlauben (macOS 27: „Gerätesteuerung und Datenzugriff“).
+3. Faktor einstellen. 1,0× ist normales Scrollen.
+
+## Entwickeln
 
 ```bash
-app/build.sh
-cp -R "app/build/Scroll Boost.app" ~/Applications/
+swift test
 ```
 
-Beim ersten Start unter „Datenschutz & Sicherheit“ den Zugriff erlauben
-(macOS 27: „Gerätesteuerung und Datenzugriff“, früher „Bedienungshilfen“).
+```bash
+scripts/install.sh
+```
 
-## Inhalt
+Benötigt Xcode und ein Apple-Development-Zertifikat.
 
-- `app/` – die Menüleisten-App
-- `main.swift` – der ursprüngliche Kommandozeilen-Prototyp
-- `de.lars.trackpad-scroll-boost.plist` – LaunchAgent-Vorlage für den Prototyp
+## Mehr
+
+- [Aufbau des Codes](docs/ARCHITECTURE.md)
+- [Veröffentlichen und Homebrew](docs/RELEASING.md)
+- [Änderungen](CHANGELOG.md)
+- [Datenschutz](Resources/Datenschutz.txt) · [Lizenz](Resources/Lizenz.txt)

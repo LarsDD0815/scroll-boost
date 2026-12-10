@@ -1,4 +1,6 @@
 .DS_Store
 *.log
-app/build/
+.build/
+build/
+dist/
 /trackpad-scroll-boost
