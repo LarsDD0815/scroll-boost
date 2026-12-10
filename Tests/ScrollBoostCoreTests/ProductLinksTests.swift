@@ -1,17 +1,19 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Lars Scherr
+
 import Testing
 @testable import ScrollBoostCore
 
 @Suite struct ProductLinksTests {
     @Test func acceptsHttpsAndMail() {
-        let links = ProductLinks(info: ["SBDonateURL": "https://buymeacoffee.com/example",
+        let links = ProductLinks(info: ["SBWebsiteURL": "https://github.com/example/app",
                                         "SBSupportURL": "mailto:support@example.com"])
-        #expect(links.donate?.host == "buymeacoffee.com")
+        #expect(links.website?.host == "github.com")
         #expect(links.support?.scheme == "mailto")
-        #expect(links.website == nil)
     }
 
-    @Test(arguments: ["", "   ", "buymeacoffee.com/example", "http://example.com", "file:///etc/hosts"])
+    @Test(arguments: ["", "   ", "github.com/example", "http://example.com", "file:///etc/hosts"])
     func rejectsEmptyOrUnsafeAddresses(text: String) {
-        #expect(ProductLinks(info: ["SBDonateURL": text]).donate == nil)
+        #expect(ProductLinks(info: ["SBWebsiteURL": text]).website == nil)
     }
 }

@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Lars Scherr
+
 import Foundation
 
 /// The speed factor: 1.0 means scrolling is left unchanged.

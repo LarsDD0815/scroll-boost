@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Lars Scherr
+
 import Foundation
 
 /// A speed rule for a single app.

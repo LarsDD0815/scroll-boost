@@ -13,11 +13,10 @@
     <key>LSMinimumSystemVersion</key><string>13.0</string>
     <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
     <key>LSUIElement</key><true/>
-    <key>NSHumanReadableCopyright</key><string>© 2026 Lars Scherr. All rights reserved.</string>
+    <key>NSHumanReadableCopyright</key><string>Copyright © 2026 Lars Scherr. Licensed under the Apache License 2.0.</string>
 
-    <!-- Product links. Empty = hidden or dimmed in the app. -->
-    <key>SBDonateURL</key><string></string>
-    <key>SBSupportURL</key><string></string>
-    <key>SBWebsiteURL</key><string></string>
+    <!-- Product links. Empty = hidden in the app. -->
+    <key>SBSupportURL</key><string>https://github.com/LarsDD0815/scroll-boost/issues</string>
+    <key>SBWebsiteURL</key><string>https://github.com/LarsDD0815/scroll-boost</string>
 </dict>
 </plist>

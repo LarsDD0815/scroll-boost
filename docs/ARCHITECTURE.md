@@ -5,7 +5,7 @@
 | `Sources/ScrollBoostCore` | Logic without UI: factors, settings, persistence, scaling, links |
 | `Sources/ScrollBoost` | App: menu bar, windows, views, event tap |
 | `Tests/ScrollBoostCoreTests` | Automated tests of the logic |
-| `Resources` | Info.plist, icon, license, privacy |
+| `Resources` | Info.plist, icon, privacy text (LICENSE and NOTICE in the root are copied into the app) |
 | `scripts` | Build, install, release |
 
 ## Life of a scroll event
@@ -26,7 +26,7 @@ trackpad, asks `Settings.factor(for:)` for the factor of the frontmost app and l
 UI, permission handling and tapping real events. Check them by hand before every release
 (list in [RELEASING.md](RELEASING.md)).
 
-## Continuous integration (not enabled yet)
+## Continuous integration and releases
 
-`docs/ci.yml` runs tests and a release build on GitHub. To enable it, move it to
-`.github/workflows/ci.yml`. Pushing that file requires a GitHub token with the `workflow` scope.
+`.github/workflows/ci.yml` runs the tests and builds the app for every pull request and every push
+to `main`. `.github/workflows/release.yml` publishes a release (see [RELEASING.md](RELEASING.md)).

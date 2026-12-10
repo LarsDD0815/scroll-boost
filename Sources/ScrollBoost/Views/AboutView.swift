@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026 Lars Scherr
+
 import ScrollBoostCore
 import SwiftUI
 
@@ -14,7 +17,7 @@ struct AboutView: View {
                 Text("Scroll Boost").font(.title2.weight(.semibold))
                 Text("Version \(appVersion)").font(.caption).foregroundStyle(.secondary)
             }
-            Text("Faster scrolling with your trackpad and Magic Mouse. Free to use.")
+            Text("Faster scrolling with your trackpad and Magic Mouse. Free and open source.")
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
 
@@ -24,10 +27,11 @@ struct AboutView: View {
             Divider()
 
             HStack(spacing: 14) {
-                if let website = links.website { Link("Website", destination: website) }
+                if let website = links.website { Link("Source code", destination: website) }
                 if let support = links.support { Link("Help & Feedback", destination: support) }
                 Button("Privacy") { openDocument("Privacy") }
                 Button("License") { openDocument("License") }
+                Button("Notice") { openDocument("NOTICE") }
             }
             .buttonStyle(.link)
             .font(.caption)
