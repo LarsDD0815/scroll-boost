@@ -1,8 +1,8 @@
 import Foundation
 
-/// Ausnahme für eine einzelne App.
+/// A speed rule for a single app.
 public struct AppRule: Codable, Identifiable, Equatable, Sendable {
-    /// Bundle-ID der App, z. B. `com.apple.Photos`.
+    /// Bundle identifier of the app, e.g. `com.apple.Photos`.
     public var id: String
     public var name: String
     public var factor: Double
@@ -14,7 +14,7 @@ public struct AppRule: Codable, Identifiable, Equatable, Sendable {
     }
 }
 
-/// Alle Einstellungen des Nutzers.
+/// All user settings.
 public struct Settings: Equatable, Sendable {
     public var rules: [AppRule]
     public var globalFactor: Double
@@ -22,7 +22,7 @@ public struct Settings: Equatable, Sendable {
     public var hideIcon: Bool
 
     public static let defaults = Settings(
-        rules: [AppRule(id: "com.apple.Photos", name: "Fotos", factor: Factor.newRule)],
+        rules: [AppRule(id: "com.apple.Photos", name: "Photos", factor: Factor.newRule)],
         globalFactor: Factor.neutral,
         enabled: true,
         hideIcon: false
@@ -35,8 +35,8 @@ public struct Settings: Equatable, Sendable {
         self.hideIcon = hideIcon
     }
 
-    /// Der wirksame Faktor für die vorderste App. Eine Ausnahme hat Vorrang
-    /// vor dem Wert für alle Apps.
+    /// The effective factor for the frontmost app. An app rule takes precedence
+    /// over the value for all apps.
     public func factor(for bundleID: String?) -> Double {
         guard enabled else { return Factor.neutral }
         return rules.first { $0.id == bundleID }?.factor ?? globalFactor

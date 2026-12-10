@@ -1,0 +1,16 @@
+Scroll Boost – Privacy
+
+Scroll Boost collects no data and makes no network connections.
+There are no statistics, no tracking and no user account.
+
+Permission
+To work, the app needs "Accessibility" access (called "Device Control and Data
+Access" since macOS 27). It uses it only to modify scroll events. Keystrokes
+and clicks are not read. None of this is stored.
+
+Stored on your Mac only
+Your speed settings, the list of apps with their own speed, and your switches.
+
+Links
+Clicking a link in the app (such as "Buy me a coffee") opens your browser,
+where the privacy rules of that provider apply.

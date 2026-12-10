@@ -1,7 +1,7 @@
 import AppKit
 
 enum MenuBarIcon {
-    // Das App-Symbol in klein und einfarbig. Als Vorlage passt es sich hell/dunkel an.
+    // Small monochrome version of the app icon. As a template it adapts to light and dark.
     static func make() -> NSImage {
         let image = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
             NSColor.black.set()

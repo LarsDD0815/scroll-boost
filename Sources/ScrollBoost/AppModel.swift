@@ -2,7 +2,7 @@ import AppKit
 import ScrollBoostCore
 import ServiceManagement
 
-/// Zustand der App; verbindet Einstellungen, Berechtigung und Scroll-Abfang.
+/// App state; connects settings, permission and the event tap.
 @MainActor
 final class AppModel: ObservableObject {
     @Published var settings: Settings {
@@ -25,11 +25,11 @@ final class AppModel: ObservableObject {
     }
 
     func start() {
-        // Zeigt beim ersten Mal den Systemdialog zur Berechtigung.
-        // Der Schlüssel entspricht `kAXTrustedCheckOptionPrompt`.
+        // Shows the system permission dialog the first time.
+        // The key equals `kAXTrustedCheckOptionPrompt`.
         _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
         checkPermission()
-        // Erkennt eine später erteilte oder entzogene Berechtigung ohne Neustart.
+        // Picks up a permission granted or revoked later, without a restart.
         let timer = Timer(timeInterval: 2, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.checkPermission() }
         }
@@ -59,7 +59,7 @@ final class AppModel: ObservableObject {
             if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
             loginError = nil
         } catch {
-            loginError = "Autostart ließ sich nicht ändern: \(error.localizedDescription)"
+            loginError = "Could not change the login item: \(error.localizedDescription)"
         }
         loginItem = SMAppService.mainApp.status == .enabled
     }

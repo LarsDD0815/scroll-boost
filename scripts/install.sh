@@ -1,5 +1,5 @@
 #!/bin/sh
-# Baut die App, installiert sie nach ~/Applications und startet sie neu.
+# Builds the app, installs it into ~/Applications and restarts it.
 set -eu
 cd "$(dirname "$0")/.."
 

@@ -13,9 +13,9 @@ struct SettingsView: View {
                 Divider()
             }
 
-            Card { FactorRow(title: "Alle Apps", factor: $model.settings.globalFactor) }
+            Card { FactorRow(title: "All apps", factor: $model.settings.globalFactor) }
 
-            Text("Ausnahmen für einzelne Apps")
+            Text("Per-app speed")
                 .font(.caption).foregroundStyle(.secondary)
                 .padding(.leading, 12)
                 .padding(.bottom, -6)
@@ -23,16 +23,18 @@ struct SettingsView: View {
             appList
 
             Card {
-                SwitchRow(title: "Scroll Boost aktiv", isOn: $model.settings.enabled)
+                SwitchRow(title: "Enable Scroll Boost", isOn: $model.settings.enabled)
                 Divider().padding(.horizontal, 12)
-                SwitchRow(title: "Beim Anmelden starten",
+                SwitchRow(title: "Launch at login",
                           isOn: Binding(get: { model.loginItem }, set: { model.setLoginItem($0) }))
                 Divider().padding(.horizontal, 12)
-                SwitchRow(title: "Nicht in der Menüleiste anzeigen", isOn: $model.settings.hideIcon)
+                SwitchRow(title: "Show in menu bar",
+                          isOn: Binding(get: { !model.settings.hideIcon },
+                                        set: { model.settings.hideIcon = !$0 }))
             }
 
             if model.settings.hideIcon {
-                Text("Die App läuft im Hintergrund weiter. Um die Einstellungen zu öffnen, starte „Scroll Boost“ einfach noch einmal.")
+                Text("The app keeps running in the background. To open the settings, just launch Scroll Boost again.")
                     .font(.caption).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -41,7 +43,6 @@ struct SettingsView: View {
             }
 
             CoffeeButton(url: model.links.donate)
-                .frame(maxWidth: .infinity)
 
             Divider()
 
@@ -59,16 +60,16 @@ struct SettingsView: View {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 1) {
                 Text("Scroll Boost \(appVersion)").font(.caption.weight(.semibold))
-                Button("Über & Hilfe", action: showAbout)
+                Button("About & Help", action: showAbout)
                     .buttonStyle(.link)
                     .font(.caption)
             }
             Spacer()
-            Button("Beenden") { NSApp.terminate(nil) }
+            Button("Quit") { NSApp.terminate(nil) }
         }
     }
 
-    // App-Liste mit +/− darunter, wie in den Systemeinstellungen.
+    // App list with +/− below, as in System Settings.
     private var appList: some View {
         Card {
             ForEach($model.settings.rules) { $rule in
@@ -77,7 +78,7 @@ struct SettingsView: View {
                     .contentShape(Rectangle())
                     .background(selection == id ? Color.accentColor.opacity(0.22) : Color.clear)
                     .onTapGesture { selection = selection == id ? nil : id }
-                    .contextMenu { Button("Entfernen") { remove(id) } }
+                    .contextMenu { Button("Remove") { remove(id) } }
 
                 Divider().padding(.horizontal, 12)
             }
@@ -94,8 +95,8 @@ struct SettingsView: View {
                 }
                 .buttonStyle(.borderless)
                 .disabled(selection == nil)
-                .help(selection == nil ? "Zum Entfernen zuerst eine App anklicken" : "Ausgewählte App entfernen")
-                .accessibilityLabel("Ausgewählte App entfernen")
+                .help(selection == nil ? "Click an app first to remove it" : "Remove selected app")
+                .accessibilityLabel("Remove selected app")
 
                 Spacer()
             }
@@ -110,15 +111,15 @@ struct SettingsView: View {
                 Button(app.name) { model.settings.addRule(id: app.id, name: app.name) }
             }
             Divider()
-            Button("Andere App wählen …") { model.chooseApp() }
+            Button("Choose another app…") { model.chooseApp() }
         } label: {
             Image(systemName: "plus").frame(width: 22, height: 20)
         }
         .menuStyle(.borderlessButton)
         .menuIndicator(.hidden)
         .fixedSize()
-        .help("App hinzufügen")
-        .accessibilityLabel("App hinzufügen")
+        .help("Add app")
+        .accessibilityLabel("Add app")
     }
 
     private func remove(_ id: String) {
@@ -126,7 +127,7 @@ struct SettingsView: View {
         if selection == id { selection = nil }
     }
 
-    /// Laufende Apps, für die es noch keine Ausnahme gibt.
+    /// Running apps that do not have a rule yet.
     private func runningApps() -> [(id: String, name: String)] {
         NSWorkspace.shared.runningApplications
             .compactMap { app -> (id: String, name: String)? in

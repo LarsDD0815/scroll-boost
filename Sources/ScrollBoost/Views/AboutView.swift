@@ -14,23 +14,20 @@ struct AboutView: View {
                 Text("Scroll Boost").font(.title2.weight(.semibold))
                 Text("Version \(appVersion)").font(.caption).foregroundStyle(.secondary)
             }
-            Text("Schnelleres Scrollen mit Trackpad und Magic Mouse. Kostenlos. Wenn dir die App hilft, freue ich mich über einen Kaffee.")
+            Text("Faster scrolling with your trackpad and Magic Mouse. Free to use.")
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
 
-            CoffeeButton(url: links.donate)
-                .controlSize(.large)
-
-            Label("Keine Datensammlung, keine Netzwerkverbindungen.", systemImage: "lock.shield")
+            Label("No data collection, no network connections.", systemImage: "lock.shield")
                 .font(.caption).foregroundStyle(.secondary)
 
             Divider()
 
             HStack(spacing: 14) {
                 if let website = links.website { Link("Website", destination: website) }
-                if let support = links.support { Link("Hilfe & Feedback", destination: support) }
-                Button("Datenschutz") { openDocument("Datenschutz") }
-                Button("Lizenz") { openDocument("Lizenz") }
+                if let support = links.support { Link("Help & Feedback", destination: support) }
+                Button("Privacy") { openDocument("Privacy") }
+                Button("License") { openDocument("License") }
             }
             .buttonStyle(.link)
             .font(.caption)

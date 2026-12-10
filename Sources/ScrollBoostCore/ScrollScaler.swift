@@ -1,28 +1,27 @@
 import CoreGraphics
 
-/// Multipliziert die Wegstrecken eines Scroll-Ereignisses.
+/// Multiplies the distances of a scroll event.
 public enum ScrollScaler {
     private static let axes: [(line: CGEventField, fixed: CGEventField, point: CGEventField)] = [
         (.scrollWheelEventDeltaAxis1, .scrollWheelEventFixedPtDeltaAxis1, .scrollWheelEventPointDeltaAxis1),
         (.scrollWheelEventDeltaAxis2, .scrollWheelEventFixedPtDeltaAxis2, .scrollWheelEventPointDeltaAxis2),
     ]
 
-    /// Nur stufenloses Scrollen (Trackpad, Magic Mouse), keine Mausräder mit Rasterung.
+    /// True for continuous scrolling (trackpad, Magic Mouse), false for notched mouse wheels.
     public static func isContinuous(_ event: CGEvent) -> Bool {
         event.getIntegerValueField(.scrollWheelEventIsContinuous) == 1
     }
 
-    /// Skaliert alle Wegstrecken im selben Verhältnis. Die Phasenfelder bleiben
-    /// unangetastet; weil auch die Nachlauf-Ereignisse skaliert werden, wächst
-    /// der Nachlauf mit.
+    /// Scales all distances by the same ratio. The phase fields stay untouched;
+    /// because momentum events are scaled too, momentum grows accordingly.
     public static func scale(_ event: CGEvent, by factor: Double) {
-        // Erst alles lesen: Das Setzen von `line` überschreibt intern `fixed` und `point`.
+        // Read everything first: setting `line` internally overwrites `fixed` and `point`.
         let originals = axes.map {
             (line: event.getIntegerValueField($0.line),
              fixed: event.getDoubleValueField($0.fixed),
              point: event.getIntegerValueField($0.point))
         }
-        // Von null weg runden, damit kleine Bewegungen nicht verschwinden.
+        // Round away from zero so that tiny movements do not vanish.
         func scaled(_ value: Int64) -> Int64 {
             Int64((Double(value) * factor).rounded(.awayFromZero))
         }

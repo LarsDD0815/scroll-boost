@@ -1,7 +1,7 @@
 #!/bin/sh
-# Baut "build/Scroll Boost.app" (Apple Silicon und Intel).
-#   SIGN_IDENTITY  Zertifikat zum Signieren (Standard: erstes "Apple Development")
-#   SIGN_FLAGS     zusätzliche codesign-Optionen (nutzt release.sh)
+# Builds "build/Scroll Boost.app" (Apple Silicon and Intel).
+#   SIGN_IDENTITY  signing certificate (default: first "Apple Development")
+#   SIGN_FLAGS     additional codesign options (used by release.sh)
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -17,15 +17,15 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/ScrollBoost" "$APP/Contents/MacOS/"
 cp Resources/Info.plist "$APP/Contents/"
-cp Resources/AppIcon.icns Resources/Lizenz.txt Resources/Datenschutz.txt "$APP/Contents/Resources/"
+cp Resources/AppIcon.icns Resources/License.txt Resources/Privacy.txt "$APP/Contents/Resources/"
 
-# Immer mit demselben Zertifikat signieren, sonst verliert macOS bei jeder
-# neuen Version die erteilte Berechtigung.
+# Always sign with the same certificate, otherwise macOS drops the granted
+# permission with every new version.
 IDENTITY=${SIGN_IDENTITY:-$(security find-identity -v -p codesigning | awk '/Apple Development/ {print $2; exit}')}
 if [ -z "$IDENTITY" ]; then
-    echo "Kein Apple-Development-Zertifikat gefunden (in Xcode unter Settings → Accounts anlegen)." >&2
+    echo "No Apple Development certificate found (create one in Xcode under Settings → Accounts)." >&2
     exit 1
 fi
 # shellcheck disable=SC2086
 codesign --force --sign "$IDENTITY" ${SIGN_FLAGS:-} "$APP"
-echo "Gebaut: $PWD/$APP"
+echo "Built: $PWD/$APP"

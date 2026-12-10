@@ -1,38 +1,38 @@
-# Veröffentlichen
+# Releasing
 
-## Einmalig einrichten
+## One-time setup
 
-1. **Apple Developer Program** beitreten (ca. 99 € pro Jahr). Ohne das warnt macOS
-   jeden Nutzer, dass die App nicht geprüft werden kann.
-2. In Xcode unter *Settings → Accounts → Manage Certificates* ein Zertifikat
-   **Developer ID Application** anlegen.
-3. Auf account.apple.com ein app-spezifisches Passwort erzeugen und für die
-   Notarisierung speichern (das Passwort wird abgefragt, nicht in Dateien geschrieben):
-   `xcrun notarytool store-credentials scrollboost --apple-id DEINE-APPLE-ID --team-id DEINE-TEAM-ID`
-4. Zwei **öffentliche** GitHub-Repos anlegen. Der Quellcode bleibt privat.
-   - `scroll-boost-releases`: nur die fertigen ZIP-Dateien und eine kurze Beschreibung
-   - `homebrew-tap`: der Ordner `Casks/` mit `scroll-boost.rb`
-5. Ein Konto bei buymeacoffee.com anlegen.
-6. In `Resources/Info.plist` `SBDonateURL`, `SBSupportURL` und optional `SBWebsiteURL` eintragen.
-7. `Resources/Lizenz.txt` prüfen (lassen) und das Wort ENTWURF entfernen.
+1. Join the **Apple Developer Program** (about €99 per year). Without it, macOS warns
+   every user that the app cannot be verified.
+2. In Xcode under *Settings → Accounts → Manage Certificates*, create a
+   **Developer ID Application** certificate.
+3. Create an app-specific password on account.apple.com and store it for notarization
+   (you are prompted for it, it is not written to any file):
+   `xcrun notarytool store-credentials scrollboost --apple-id YOUR-APPLE-ID --team-id YOUR-TEAM-ID`
+4. Create two **public** GitHub repositories. The source code stays private.
+   - `scroll-boost-releases`: only the finished ZIP files and a short description
+   - `homebrew-tap`: a `Casks/` folder containing `scroll-boost.rb`
+5. Create an account on buymeacoffee.com.
+6. Fill in `SBDonateURL`, `SBSupportURL` and optionally `SBWebsiteURL` in `Resources/Info.plist`.
+7. Have `Resources/License.txt` reviewed and remove the word DRAFT.
 
-## Jede neue Version
+## Every release
 
-1. In `Resources/Info.plist` `CFBundleShortVersionString` und `CFBundleVersion` erhöhen,
-   `CHANGELOG.md` ergänzen.
-2. Von Hand prüfen:
-   - Scrollen wird in einer App mit Ausnahme und in einer ohne richtig beschleunigt
-   - Mausrad bleibt unverändert
-   - Berechtigung entziehen und wieder erteilen funktioniert ohne Neustart
-   - „Beim Anmelden starten“ und „Nicht in der Menüleiste anzeigen“
-3. `scripts/release.sh`
-4. In `scroll-boost-releases` ein Release `vX.Y.Z` anlegen und die ZIP aus `dist/` anhängen.
-5. `dist/scroll-boost.rb` nach `homebrew-tap/Casks/` kopieren.
+1. Increase `CFBundleShortVersionString` and `CFBundleVersion` in `Resources/Info.plist`
+   and update `CHANGELOG.md`.
+2. Check by hand:
+   - Scrolling is sped up correctly in an app with its own speed and in one without
+   - A notched mouse wheel is unaffected
+   - Revoking and granting the permission works without a restart
+   - "Launch at login" and "Show in menu bar"
+3. Run `scripts/release.sh`.
+4. In `scroll-boost-releases`, create a release `vX.Y.Z` and attach the ZIP from `dist/`.
+5. Copy `dist/scroll-boost.rb` to `homebrew-tap/Casks/`.
 
-## So installieren Nutzer
+## How users install it
 
 ```bash
 brew install --cask LarsDD0815/tap/scroll-boost
 ```
 
-Updates kommen mit `brew upgrade`.
+Updates arrive with `brew upgrade`.

@@ -2,7 +2,7 @@ import AppKit
 import Combine
 import SwiftUI
 
-// AppKit statt `MenuBarExtra`: So lässt sich das Symbol ausblenden, ohne dass die App endet.
+// AppKit instead of `MenuBarExtra`: the icon can be hidden without quitting the app.
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let model = AppModel()
@@ -29,13 +29,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         showSettingsOnFirstLaunch()
     }
 
-    // Erneutes Öffnen der laufenden App zeigt die Einstellungen.
+    // Reopening the running app shows the settings.
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         showSettings()
         return false
     }
 
-    // Eine Menüleisten-App ist leicht zu übersehen, deshalb einmal das Fenster zeigen.
+    // A menu bar app is easy to miss, so show the window once.
     private func showSettingsOnFirstLaunch() {
         let key = "hasLaunchedBefore"
         guard !UserDefaults.standard.bool(forKey: key) else { return }
@@ -47,7 +47,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let fromPopover = popover.isShown
         if hide { popover.performClose(nil) }
         statusItem.isVisible = !hide
-        // Beim Ausblenden aus dem Popover bleiben die Einstellungen als Fenster offen.
+        // When hiding from within the popover, keep the settings open as a window.
         if hide && fromPopover { showSettings() }
     }
 
@@ -64,7 +64,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             popover.performClose(nil)
         } else {
             popover.contentViewController = makeSettingsController()
-            NSApp.activate(ignoringOtherApps: true)   // sonst erscheinen keine Tooltips
+            NSApp.activate(ignoringOtherApps: true)   // otherwise tooltips do not appear
             popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
             popover.contentViewController?.view.window?.makeKey()
         }
@@ -82,7 +82,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if aboutWindow == nil {
             let controller = NSHostingController(rootView: AboutView(links: model.links))
             controller.sizingOptions = .preferredContentSize
-            aboutWindow = makeWindow(title: "Über Scroll Boost", controller: controller)
+            aboutWindow = makeWindow(title: "About Scroll Boost", controller: controller)
         }
         present(aboutWindow)
     }

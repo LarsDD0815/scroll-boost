@@ -12,8 +12,8 @@ import Testing
         #expect(Factor.normalized(.infinity) == Factor.neutral)
     }
 
-    @Test func labelUsesGermanDecimalComma() {
-        #expect(Factor.label(2.5) == "2,5×")
-        #expect(Factor.label(1) == "1,0×")
+    @Test func labelShowsOneDecimal() {
+        #expect(Factor.label(2.5) == "2.5×")
+        #expect(Factor.label(1) == "1.0×")
     }
 }

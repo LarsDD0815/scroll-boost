@@ -1,5 +1,5 @@
-// Erzeugt das App-Symbol: zwei versetzte Finger, deren Bewegung in Streifen ausläuft.
-// Aufruf: swift make-icon.swift ziel.png
+// Generates the app icon: two offset fingers whose motion fades into stripes.
+// Usage: swift make-icon.swift output.png
 import AppKit
 
 let space = CGColorSpace(name: CGColorSpace.sRGB)!
@@ -19,7 +19,7 @@ func rounded(_ r: CGRect, _ radius: CGFloat) -> CGPath {
     CGPath(roundedRect: r, cornerWidth: radius, cornerHeight: radius, transform: nil)
 }
 
-// Kachel mit 824 Punkten, zentriert auf 1024.
+// 824 pt tile, centered on 1024.
 ctx.translateBy(x: 100, y: 100)
 let tile = rounded(CGRect(x: 0, y: 0, width: 824, height: 824), 186)
 ctx.addPath(tile); ctx.setFillColor(ink); ctx.fillPath()

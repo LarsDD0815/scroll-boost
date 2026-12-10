@@ -1,11 +1,11 @@
 import ScrollBoostCore
 import SwiftUI
 
-/// Regler mit dezenter Beschriftung beim Normalwert 1,0×. Sie steht mit Abstand
-/// unter der Spur, damit der Reglerknopf sie nie verdeckt.
+/// Slider with a subtle label at the neutral value 1.0×. The label sits well
+/// below the track so the thumb never covers it.
 struct FactorSlider: View {
     @Binding var factor: Double
-    private let thumbInset: CGFloat = 10   // halbe Breite des Reglerknopfs
+    private let thumbInset: CGFloat = 10   // half the width of the slider thumb
 
     var body: some View {
         Slider(value: Binding(get: { factor }, set: { factor = Factor.normalized($0) }), in: Factor.range)
@@ -28,7 +28,7 @@ struct FactorSlider: View {
     }
 }
 
-/// Zeile mit Name, Regler und aktuellem Wert.
+/// Row with name, slider and current value.
 struct FactorRow: View {
     let title: String
     @Binding var factor: Double
@@ -38,7 +38,7 @@ struct FactorRow: View {
             Text(title).lineLimit(1)
                 .frame(width: 90, alignment: .leading)
             FactorSlider(factor: $factor)
-                .accessibilityLabel("Faktor für \(title)")
+                .accessibilityLabel("Speed for \(title)")
                 .accessibilityValue(Factor.label(factor))
             Text(Factor.label(factor))
                 .monospacedDigit().foregroundStyle(.secondary)
@@ -49,7 +49,7 @@ struct FactorRow: View {
     }
 }
 
-/// Gruppierter Kasten wie in den macOS-Einstellungen.
+/// Grouped box as in macOS System Settings.
 struct Card<Content: View>: View {
     @ViewBuilder var content: Content
 
@@ -60,7 +60,7 @@ struct Card<Content: View>: View {
     }
 }
 
-/// Zeile mit Text links und Schalter rechts.
+/// Row with a title on the left and a switch on the right.
 struct SwitchRow: View {
     let title: String
     @Binding var isOn: Bool
@@ -79,7 +79,7 @@ struct SwitchRow: View {
     }
 }
 
-/// Knopf zum Spenden. Ohne eingerichtete Adresse ist er ausgegraut.
+/// Donation button. Dimmed until a donation link is configured.
 struct CoffeeButton: View {
     let url: URL?
 
@@ -87,10 +87,17 @@ struct CoffeeButton: View {
         Button {
             if let url { NSWorkspace.shared.open(url) }
         } label: {
-            Label("Kaffee spendieren", systemImage: "cup.and.saucer.fill")
+            Label("Buy me a coffee", systemImage: "cup.and.saucer.fill")
+                .font(.body.weight(.semibold))
+                .foregroundStyle(.black)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 7)
+                .background(Color(red: 1, green: 0.87, blue: 0), in: RoundedRectangle(cornerRadius: 8))
         }
+        .buttonStyle(.plain)
         .disabled(url == nil)
-        .help(url == nil ? "Spenden-Link ist noch nicht eingerichtet" : "Scroll Boost ist kostenlos. Danke für deine Unterstützung!")
+        .opacity(url == nil ? 0.6 : 1)
+        .help(url == nil ? "The donation link is not set up yet" : "Scroll Boost is free. Thanks for your support!")
     }
 }
 

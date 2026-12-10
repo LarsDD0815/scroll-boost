@@ -1,7 +1,7 @@
 import Foundation
 
-/// Externe Adressen des Produkts. Sie stehen in der `Info.plist`; leere oder
-/// ungültige Einträge gelten als „noch nicht eingerichtet“.
+/// External product links, configured in `Info.plist`. Empty or invalid
+/// entries count as "not set up yet".
 public struct ProductLinks: Equatable, Sendable {
     public var donate: URL?
     public var support: URL?

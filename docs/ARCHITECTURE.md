@@ -1,27 +1,27 @@
-# Aufbau
+# Architecture
 
-| Ordner | Inhalt |
+| Folder | Contents |
 | --- | --- |
-| `Sources/ScrollBoostCore` | Logik ohne Oberfläche: Faktoren, Einstellungen, Speichern, Skalieren, Links |
-| `Sources/ScrollBoost` | App: Menüleiste, Fenster, Ansichten, Abfangen der Scroll-Ereignisse |
-| `Tests/ScrollBoostCoreTests` | Automatische Tests der Logik |
-| `Resources` | Info.plist, Symbol, Lizenz, Datenschutz |
-| `scripts` | Bauen, Installieren, Veröffentlichen |
+| `Sources/ScrollBoostCore` | Logic without UI: factors, settings, persistence, scaling, links |
+| `Sources/ScrollBoost` | App: menu bar, windows, views, event tap |
+| `Tests/ScrollBoostCoreTests` | Automated tests of the logic |
+| `Resources` | Info.plist, icon, license, privacy |
+| `scripts` | Build, install, release |
 
-## Ablauf eines Scroll-Ereignisses
+## Life of a scroll event
 
-`EventTap` erhält das Ereignis, prüft mit `ScrollScaler.isContinuous`, ob es vom Trackpad
-kommt, fragt `Settings.factor(for:)` nach dem Faktor der vordersten App und lässt
-`ScrollScaler.scale` die Wegstrecken multiplizieren.
+`EventTap` receives the event, checks with `ScrollScaler.isContinuous` whether it comes from a
+trackpad, asks `Settings.factor(for:)` for the factor of the frontmost app and lets
+`ScrollScaler.scale` multiply the distances.
 
-## Regeln
+## Rules
 
-- Neue Logik kommt nach `ScrollBoostCore` und bekommt einen Test.
-- Schlüssel in `SettingsStore` und die Bundle-ID `de.lars.scrollboost` nicht ändern,
-  sonst verlieren Nutzer Einstellungen oder Berechtigung.
-- Die App baut keine Netzwerkverbindungen auf. Wer das ändert, muss `Datenschutz.txt` anpassen.
+- New logic goes into `ScrollBoostCore` and gets a test.
+- Do not change the keys in `SettingsStore` or the bundle ID `de.lars.scrollboost`,
+  otherwise users lose their settings or permission.
+- The app makes no network connections. Whoever changes that must update `Privacy.txt`.
 
-## Nicht automatisch getestet
+## Not covered by automated tests
 
-Oberfläche, Berechtigung und das Abfangen echter Ereignisse. Vor jeder Version von Hand prüfen
-(Liste in [RELEASING.md](RELEASING.md)).
+UI, permission handling and tapping real events. Check them by hand before every release
+(list in [RELEASING.md](RELEASING.md)).

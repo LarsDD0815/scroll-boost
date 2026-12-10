@@ -1,14 +1,14 @@
 import AppKit
 import ScrollBoostCore
 
-/// Fängt Scroll-Ereignisse systemweit ab und skaliert sie.
-/// Läuft auf dem Haupt-Thread. Es werden keine Ereignisse gespeichert oder weitergegeben.
+/// Intercepts scroll events system-wide and scales them.
+/// Runs on the main thread. No events are stored or sent anywhere.
 @MainActor
 final class EventTap {
     private let factor: (String?) -> Double
     private var port: CFMachPort?
     private var source: CFRunLoopSource?
-    // Zwischengespeichert, weil der Abfang bei jedem Ereignis schnell sein muss.
+    // Cached because the tap has to be fast on every event.
     private var frontmost = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
     private var observer: NSObjectProtocol?
 
@@ -23,13 +23,13 @@ final class EventTap {
         }
     }
 
-    /// Startet den Abfang, falls er noch nicht läuft. Braucht die Bedienungshilfen-Berechtigung.
+    /// Starts the tap unless it is already running. Requires the accessibility permission.
     func start() {
         guard port == nil else { return }
         let callback: CGEventTapCallBack = { _, type, event, info in
             if let info {
                 let tap = Unmanaged<EventTap>.fromOpaque(info).takeUnretainedValue()
-                // Die Quelle hängt an der Haupt-Runloop, der Aufruf kommt also dort an.
+                // The source is attached to the main run loop, so the callback arrives there.
                 nonisolated(unsafe) let event = event
                 MainActor.assumeIsolated { tap.handle(type, event) }
             }
@@ -56,7 +56,7 @@ final class EventTap {
     }
 
     private func handle(_ type: CGEventType, _ event: CGEvent) {
-        // macOS schaltet langsame Abfänge ab; dann wieder einschalten.
+        // macOS disables slow taps; re-enable in that case.
         if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
             if let port { CGEvent.tapEnable(tap: port, enable: true) }
             return

@@ -1,8 +1,8 @@
-# Änderungen
+# Changelog
 
-## 1.0.0 (noch nicht veröffentlicht)
+## 1.0.0 (unreleased)
 
-- Scroll-Beschleunigung für Trackpad und Magic Mouse
-- Faktor für alle Apps und Ausnahmen pro App
-- Menüleisten-Symbol (ausblendbar), Start beim Anmelden
-- „Über & Hilfe“ mit Spenden-Link, Datenschutz und Lizenz
+- Faster scrolling for trackpad and Magic Mouse
+- One speed for all apps and individual speeds per app
+- Menu bar icon (can be hidden), launch at login
+- "Buy me a coffee" button, About window with privacy and license

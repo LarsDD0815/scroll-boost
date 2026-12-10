@@ -3,7 +3,7 @@ import Testing
 @testable import ScrollBoostCore
 
 @Suite struct SettingsStoreTests {
-    /// Führt den Test mit einem eigenen, leeren Speicher aus und räumt danach auf.
+    /// Runs the test with its own empty storage and cleans up afterwards.
     private func withDefaults(_ body: (UserDefaults) throws -> Void) throws {
         let name = "ScrollBoostTests-\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: name))
@@ -35,7 +35,7 @@ import Testing
 
     @Test func damagedDataFallsBackToDefaults() throws {
         try withDefaults { defaults in
-            defaults.set(Data("kaputt".utf8), forKey: "rules")
+            defaults.set(Data("broken".utf8), forKey: "rules")
             #expect(SettingsStore(defaults: defaults).load().rules == Settings.defaults.rules)
         }
     }

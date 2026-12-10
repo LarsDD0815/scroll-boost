@@ -1,7 +1,7 @@
 import Foundation
 
-/// Speichert die Einstellungen in `UserDefaults`.
-/// Die Schlüssel dürfen sich nicht ändern, sonst gehen Einstellungen bei Updates verloren.
+/// Persists the settings in `UserDefaults`.
+/// The keys must not change, otherwise users lose their settings on update.
 public struct SettingsStore {
     private enum Key {
         static let rules = "rules"
@@ -16,7 +16,7 @@ public struct SettingsStore {
         self.defaults = defaults
     }
 
-    /// Liest die Einstellungen. Fehlende oder beschädigte Werte werden durch Standardwerte ersetzt.
+    /// Loads the settings. Missing or damaged values are replaced by defaults.
     public func load() -> Settings {
         var settings = Settings.defaults
         if let data = defaults.data(forKey: Key.rules),
