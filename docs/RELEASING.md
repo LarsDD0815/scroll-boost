@@ -28,9 +28,3 @@ ask for the Accessibility permission again after an update.
 To change that, join the Apple Developer Program, create a *Developer ID Application* certificate and
 run `scripts/release.sh` locally (signs and notarizes). Doing it in CI would require adding the
 certificate and notarization credentials as GitHub secrets; nothing like that is stored in the repository.
-
-## Homebrew (optional)
-
-`scripts/release.sh` also produces `dist/scroll-boost.rb`. Put it in a public repository
-`LarsDD0815/homebrew-tap` under `Casks/` and users can run
-`brew install --cask LarsDD0815/tap/scroll-boost`.
