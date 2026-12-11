@@ -27,8 +27,12 @@ final class EventTap {
     }
 
     /// Starts the tap unless it is already running. Requires the accessibility permission.
+    /// A tap that macOS has switched off (and that did not come back on its own) is rebuilt.
     func start() {
-        guard port == nil else { return }
+        if let port {
+            if CGEvent.tapIsEnabled(tap: port) { return }
+            stop()
+        }
         let callback: CGEventTapCallBack = { _, type, event, info in
             if let info {
                 let tap = Unmanaged<EventTap>.fromOpaque(info).takeUnretainedValue()
