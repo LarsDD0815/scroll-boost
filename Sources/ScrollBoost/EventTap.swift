@@ -49,6 +49,18 @@ final class EventTap {
         CGEvent.tapEnable(tap: port, enable: true)
     }
 
+    /// Called periodically: restarts a tap that macOS disabled or that died, e.g. after
+    /// login before the session was ready, or while the app was throttled in the background.
+    func ensureRunning() {
+        guard let port else { start(); return }
+        if CGEvent.tapIsEnabled(tap: port) { return }
+        CGEvent.tapEnable(tap: port, enable: true)
+        if !CGEvent.tapIsEnabled(tap: port) {
+            stop()
+            start()
+        }
+    }
+
     func stop() {
         guard let port else { return }
         CGEvent.tapEnable(tap: port, enable: false)

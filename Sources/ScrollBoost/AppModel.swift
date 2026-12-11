@@ -18,6 +18,8 @@ final class AppModel: ObservableObject {
     let links = ProductLinks(info: Bundle.main.infoDictionary ?? [:])
 
     private let store: SettingsStore
+    // Keeps macOS from throttling (App Nap) a faceless app, which would make the scroll tap lag or stop.
+    private var activity: NSObjectProtocol?
     private lazy var eventTap = EventTap { [unowned self] bundleID in
         settings.factor(for: bundleID)
     }
@@ -28,6 +30,9 @@ final class AppModel: ObservableObject {
     }
 
     func start() {
+        activity = ProcessInfo.processInfo.beginActivity(
+            options: [.userInitiatedAllowingIdleSystemSleep, .automaticTerminationDisabled, .suddenTerminationDisabled],
+            reason: "Scrolling is scaled system-wide while the app runs")
         // Shows the system permission dialog the first time.
         // The key equals `kAXTrustedCheckOptionPrompt`.
         _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
@@ -42,7 +47,7 @@ final class AppModel: ObservableObject {
     private func checkPermission() {
         let now = AXIsProcessTrusted()
         if now != trusted { trusted = now }
-        if now { eventTap.start() } else { eventTap.stop() }
+        if now { eventTap.ensureRunning() } else { eventTap.stop() }
     }
 
     func chooseApp() {
