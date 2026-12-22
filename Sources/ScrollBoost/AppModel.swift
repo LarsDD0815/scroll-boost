@@ -18,6 +18,9 @@ final class AppModel: ObservableObject {
     let links = ProductLinks(info: Bundle.main.infoDictionary ?? [:])
 
     private let store: SettingsStore
+    // Held for the lifetime of the app. Without it macOS may throttle (App Nap) a menu bar
+    // app that shows no window and no icon, and then disables the scroll event tap.
+    private var activity: NSObjectProtocol?
     private lazy var eventTap = EventTap { [unowned self] bundleID in
         settings.factor(for: bundleID)
     }
@@ -28,6 +31,11 @@ final class AppModel: ObservableObject {
     }
 
     func start() {
+        activity = ProcessInfo.processInfo.beginActivity(
+            options: [.userInitiatedAllowingIdleSystemSleep, .latencyCritical],
+            reason: "Scroll Boost processes scroll events")
+        ProcessInfo.processInfo.disableAutomaticTermination("Scroll Boost must keep running")
+        ProcessInfo.processInfo.disableSuddenTermination()
         // Shows the system permission dialog the first time.
         // The key equals `kAXTrustedCheckOptionPrompt`.
         _ = AXIsProcessTrustedWithOptions(["AXTrustedCheckOptionPrompt": true] as CFDictionary)
